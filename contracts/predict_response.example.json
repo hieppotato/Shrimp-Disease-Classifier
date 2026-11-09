@@ -1,0 +1,17 @@
+{
+  "request_id": "8e8c055c-6f52-4f84-8e72-a07d9526f421",
+  "model_version": "1.0.0",
+  "prediction": {
+    "label": "WSSV",
+    "class_index": 2,
+    "confidence": 0.91,
+    "abstained": false
+  },
+  "probabilities": [
+    {"label": "WSSV", "class_index": 2, "probability": 0.91},
+    {"label": "WSSV_BG", "class_index": 3, "probability": 0.05},
+    {"label": "Healthy", "class_index": 1, "probability": 0.03},
+    {"label": "BG", "class_index": 0, "probability": 0.01}
+  ],
+  "input": {"width": 2048, "height": 2048, "media_type": "image/jpeg"}
+}

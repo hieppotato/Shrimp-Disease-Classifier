@@ -1,0 +1,142 @@
+{
+  "created_at_utc": "2026-11-07T15:26:30.783202+00:00",
+  "api_url_configured": true,
+  "status": "passed",
+  "health": {
+    "response": {
+      "status": "ok",
+      "model_version": "1.0.0",
+      "classes": [
+        "BG",
+        "Healthy",
+        "WSSV",
+        "WSSV_BG"
+      ]
+    },
+    "latency_ms": 12701.27,
+    "error": null
+  },
+  "samples": [
+    {
+      "source": "ShrimpImages/ShrimpImages/BG/BG-12-img-1.jpg",
+      "expected_class": "BG",
+      "response": {
+        "predicted_class": "WSSV_BG",
+        "confidence": 0.7220718264579773,
+        "probabilities": {
+          "BG": 0.2529512643814087,
+          "Healthy": 0.0054203360341489315,
+          "WSSV": 0.01955660618841648,
+          "WSSV_BG": 0.7220718264579773
+        },
+        "low_confidence": false,
+        "model_version": "1.0.0",
+        "image": {
+          "format": "JPEG",
+          "original_width": 2048,
+          "original_height": 2048
+        }
+      },
+      "latency_ms": 708.049,
+      "correct": false,
+      "error": null
+    },
+    {
+      "source": "ShrimpImages/ShrimpImages/Healthy/Healthy-102-img-1.jpg",
+      "expected_class": "Healthy",
+      "response": {
+        "predicted_class": "Healthy",
+        "confidence": 0.5014224648475647,
+        "probabilities": {
+          "BG": 0.4981416165828705,
+          "Healthy": 0.5014224648475647,
+          "WSSV": 0.00021421122073661536,
+          "WSSV_BG": 0.00022170534066390246
+        },
+        "low_confidence": true,
+        "model_version": "1.0.0",
+        "image": {
+          "format": "JPEG",
+          "original_width": 2048,
+          "original_height": 2048
+        }
+      },
+      "latency_ms": 445.573,
+      "correct": true,
+      "error": null
+    },
+    {
+      "source": "ShrimpImages/ShrimpImages/WSSV/WSSV-10-img-1.jpg",
+      "expected_class": "WSSV",
+      "response": {
+        "predicted_class": "WSSV_BG",
+        "confidence": 0.7750968933105469,
+        "probabilities": {
+          "BG": 0.0017815285827964544,
+          "Healthy": 0.00839459802955389,
+          "WSSV": 0.214726984500885,
+          "WSSV_BG": 0.7750968933105469
+        },
+        "low_confidence": false,
+        "model_version": "1.0.0",
+        "image": {
+          "format": "JPEG",
+          "original_width": 2048,
+          "original_height": 2048
+        }
+      },
+      "latency_ms": 433.708,
+      "correct": false,
+      "error": null
+    },
+    {
+      "source": "ShrimpImages/ShrimpImages/WSSV_BG/WSSV_BG-10-img-1.jpg",
+      "expected_class": "WSSV_BG",
+      "response": {
+        "predicted_class": "WSSV_BG",
+        "confidence": 0.9104399681091309,
+        "probabilities": {
+          "BG": 0.06149362400174141,
+          "Healthy": 0.010707479901611805,
+          "WSSV": 0.01735888235270977,
+          "WSSV_BG": 0.9104399681091309
+        },
+        "low_confidence": false,
+        "model_version": "1.0.0",
+        "image": {
+          "format": "JPEG",
+          "original_width": 2048,
+          "original_height": 2048
+        }
+      },
+      "latency_ms": 568.046,
+      "correct": true,
+      "error": null
+    },
+    {
+      "source": "generated:checkerboard",
+      "expected_class": null,
+      "response": {
+        "predicted_class": "BG",
+        "confidence": 0.48188555240631104,
+        "probabilities": {
+          "BG": 0.48188555240631104,
+          "Healthy": 0.11464455723762512,
+          "WSSV": 0.08106178790330887,
+          "WSSV_BG": 0.32240816950798035
+        },
+        "low_confidence": true,
+        "model_version": "1.0.0",
+        "image": {
+          "format": "PNG",
+          "original_width": 96,
+          "original_height": 96
+        }
+      },
+      "latency_ms": 464.574,
+      "correct": null,
+      "error": null
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0.0",
+  "model_name": "shrimp-disease-classifier",
+  "model_version": "0.0.0-untrained",
+  "created_at_utc": "2026-11-06T00:00:00Z",
+  "framework": {
+    "name": "tensorflow",
+    "version": null
+  },
+  "artifact": {
+    "format": "keras",
+    "path": null,
+    "sha256": null
+  },
+  "input": {
+    "height": 224,
+    "width": 224,
+    "channels": 3,
+    "color_space": "RGB",
+    "dtype": "uint8"
+  },
+  "classes": {
+    "names": ["BG", "Healthy", "WSSV", "WSSV_BG"],
+    "index_by_name": {"BG": 0, "Healthy": 1, "WSSV": 2, "WSSV_BG": 3}
+  },
+  "preprocessing": {
+    "resize": "bilinear",
+    "normalization": "tf.keras.applications.mobilenet_v3.preprocess_input",
+    "exif_transpose": true,
+    "color_mode": "rgb"
+  },
+  "training_data": {
+    "manifest_path": "artifacts/data/manifest.csv",
+    "manifest_sha256": null,
+    "seed": 42,
+    "split_strategy": "stratified_group_70_15_15"
+  },
+  "decision_policy": {
+    "type": "argmax_with_abstention",
+    "abstain_below": null
+  },
+  "metrics": {
+    "test_accuracy": null,
+    "test_macro_f1": null,
+    "test_log_loss": null,
+    "test_ece": null
+  }
+}

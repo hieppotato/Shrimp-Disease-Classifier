@@ -1,0 +1,9 @@
+{
+  "request_id": "8e8c055c-6f52-4f84-8e72-a07d9526f421",
+  "image": {
+    "content_base64": "<BASE64_ENCODED_JPEG_OR_PNG>",
+    "media_type": "image/jpeg",
+    "filename": "shrimp.jpg"
+  },
+  "top_k": 4
+}

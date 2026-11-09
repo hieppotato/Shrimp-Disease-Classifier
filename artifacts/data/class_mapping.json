@@ -1,0 +1,14 @@
+{
+  "class_names": [
+    "BG",
+    "Healthy",
+    "WSSV",
+    "WSSV_BG"
+  ],
+  "class_to_index": {
+    "BG": 0,
+    "Healthy": 1,
+    "WSSV": 2,
+    "WSSV_BG": 3
+  }
+}

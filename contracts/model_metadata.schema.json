@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "model_metadata.schema.json",
+  "title": "Shrimp classifier model metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "model_name",
+    "model_version",
+    "created_at_utc",
+    "framework",
+    "artifact",
+    "input",
+    "classes",
+    "preprocessing",
+    "training_data",
+    "decision_policy",
+    "metrics"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "model_name": {"type": "string", "minLength": 1},
+    "model_version": {"type": "string", "minLength": 1},
+    "created_at_utc": {"type": "string", "format": "date-time"},
+    "framework": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"type": "string"},
+        "version": {"type": ["string", "null"]}
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["format", "path", "sha256"],
+      "properties": {
+        "format": {"enum": ["keras", "saved_model", "onnx", "tflite"]},
+        "path": {"type": ["string", "null"]},
+        "sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"}
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["height", "width", "channels", "color_space", "dtype"],
+      "properties": {
+        "height": {"type": "integer", "minimum": 1},
+        "width": {"type": "integer", "minimum": 1},
+        "channels": {"const": 3},
+        "color_space": {"const": "RGB"},
+        "dtype": {"enum": ["uint8", "float32"]}
+      }
+    },
+    "classes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["names", "index_by_name"],
+      "properties": {
+        "names": {"type": "array", "minItems": 2, "items": {"type": "string"}},
+        "index_by_name": {
+          "type": "object",
+          "additionalProperties": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "preprocessing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["resize", "normalization", "exif_transpose", "color_mode"],
+      "properties": {
+        "resize": {"enum": ["bilinear", "bicubic", "nearest"]},
+        "normalization": {"type": "string"},
+        "exif_transpose": {"type": "boolean"},
+        "color_mode": {"enum": ["rgb", "grayscale3"]}
+      }
+    },
+    "training_data": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["manifest_path", "manifest_sha256", "seed", "split_strategy"],
+      "properties": {
+        "manifest_path": {"type": "string"},
+        "manifest_sha256": {"type": ["string", "null"], "pattern": "^[a-f0-9]{64}$"},
+        "seed": {"const": 42},
+        "split_strategy": {"const": "stratified_group_70_15_15"}
+      }
+    },
+    "decision_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "abstain_below"],
+      "properties": {
+        "type": {"const": "argmax_with_abstention"},
+        "abstain_below": {"type": ["number", "null"], "minimum": 0, "maximum": 1}
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": {"type": ["number", "null"]}
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "checks": {
+    "one_split_per_group": true,
+    "one_split_per_sha256": true,
+    "validation_test_original_only": true,
+    "train_contains_augmented": true,
+    "all_images_valid": true,
+    "all_paths_relative": true,
+    "all_classes_present_in_each_split": true
+  }
+}
